@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Back on Its Feet: A One-Actuator Self-Righting Robot | Jorge Ortega</title>
+<meta name="description" content="Design of a 2.7 kg robot that stands up by itself after a fall using one leg and one motor: a crowned shell with a single resting state, a six-bar linkage and a custom planetary actuator, designed and validated in MuJoCo simulation and SolidWorks." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="brand">Jorge Ortega</a>
+    <div class="nav-links">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <button class="tt" id="themeToggle" aria-label="Toggle light and dark theme">&#9680;</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="phead">
+    <a class="back" href="../index.html#projects">&#8592; All projects</a>
+    <div class="eyebrow">ME5374 Robot Design · Final Project</div>
+    <h1>Back on Its Feet: A One-Actuator Self-Righting Robot</h1>
+    <p class="lede">A 2.7 kg robot that stands up by itself after a fall, with one leg and one motor. Designed from scratch as a solo project and validated in physics simulation and CAD.</p>
+    <div class="ptags">
+      <span class="ptag">Mechanism synthesis</span><span class="ptag">Python</span><span class="ptag">MuJoCo</span>
+      <span class="ptag">SolidWorks</span><span class="ptag">FEA</span><span class="ptag">Actuator design</span><span class="ptag">GD&amp;T</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="../assets/documents/SelfRighting_Report.pdf" target="_blank" rel="noopener">Project report (PDF) &#8599;</a>
+      <a class="btn btn-ghost" href="../assets/documents/SelfRighting_GearHousing_GDT.pdf" target="_blank" rel="noopener">Gear housing drawing (PDF) &#8599;</a>
+    </div>
+  </header>
+
+  <div class="hero-media">
+    <video autoplay loop muted playsinline poster="../assets/images/self-righting/posters/standup.jpg"><source src="../assets/videos/self-righting-previews/standup.mp4" type="video/mp4"></video>
+  </div>
+
+  <section>
+    <div class="sec-head"><h2>Overview</h2><span class="rule"></span></div>
+    <div class="prose">
+      <p>
+        Getting up after a fall usually takes arms, a tail or several legs with several motors. The
+        topic for this course project was open, and the starting point was Microduck, a small biped
+        that recovers from a fall using only its legs. The question I set myself was whether a robot
+        with a single leg, no arms or tail, and a single actuator could stand up after any fall.
+      </p>
+      <p>
+        The approach is to design the shell, the leg and the mass distribution together. A crowned
+        shell has only one stable resting state, on its back, so every fall ends in the same pose.
+        From there a one degree of freedom six-bar linkage swings the heavy actuator to lean the
+        robot, deploys a foot through a slot at the floor contact and pushes the body upright to
+        82 mm of ground clearance in 5 s. The motor then holds the pose.
+      </p>
+      <p>
+        I did the whole design: the concept, the linkage synthesis code, the simulations, the
+        actuator, the CAD and the drawings. <strong>The robot has not been built.</strong> The
+        results below come from MuJoCo simulation with the final SolidWorks masses, SolidWorks FEA
+        and hand calculations. The motor and gearset it uses were characterized on the bench in
+        earlier labs of the same course.
+      </p>
+    </div>
+    <div class="gallery cols-2">
+      <figure>
+        <img src="../assets/images/self-righting/overview.jpg" alt="SolidWorks assembly of the robot standing, with the shell transparent" loading="lazy">
+        <figcaption>Final assembly in the standing pose, shell transparent: actuator on the crank, six-bar leg with the red foot, ballast and electronics on the shell wall</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/images/self-righting/standup-cad-sequence.jpg" alt="Three stages of the stand-up: at rest on its back, foot touchdown, standing" loading="lazy">
+        <figcaption>At rest on its back, foot touchdown 2.5 s into the stroke, and standing. Tilt and floor contact from the simulation with the CAD masses</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Requirements and Results</h2><span class="rule"></span></div>
+    <div class="prose">
+      <table class="spec">
+        <thead><tr><th>Requirement</th><th>Result (simulation and CAD)</th></tr></thead>
+        <tbody>
+          <tr><td>One stable resting state</td><td>Only on its back. 12 of 12 planar drops and 30 of 30 random 3D drops end there, and it stands from each</td></tr>
+          <tr><td>Ground clearance of at least 50 mm, target 80 mm</td><td>81.7 mm</td></tr>
+          <tr><td>Stand-up in 5 s or less</td><td>5 s nominal stroke; also stands with 2 to 4 s strokes</td></tr>
+          <tr><td>Motor holds the stand within its continuous rating</td><td>0.16 N·m to hold, against 0.57 N·m continuous (about 2.2 W of copper loss)</td></tr>
+          <tr><td>Actuator built from the lab hardware (RI60 frameless motor, mjbots 6:1 planetary)</td><td>New housings, bearings and output: 0.79 kg, 74.6 mm long, Ø66 mm housing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Standing Up From Any Fall</h2><span class="rule"></span></div>
+    <div class="prose">
+      <p>
+        The shell is two half-ellipses, 123 mm long at the back and 163 mm at the front, 133 mm high
+        and 336 mm wide. The long front removes the stable rest on the nose. The sides are crowned
+        with an exponent of 2.3, slightly flatter than an ellipse: flat sides left a stable rest on
+        each side at every width tested, and 2.3 is the flattest crown that keeps a single resting
+        state while leaving room for the actuator inside.
+      </p>
+      <p>
+        Because the motion has one degree of freedom, the controller only has to decide when to
+        move. It waits until the shell has stopped rocking, then runs a 4 to 5 s position stroke and
+        holds. In simulation, strokes started while the shell was still moving failed. The clips
+        below are the 3D MuJoCo model with the SolidWorks parts, started on its side, nose down and
+        upside down, and dropped at a random angle.
+      </p>
+    </div>
+    <div class="gallery cols-2">
+      <figure class="vid" data-video="../assets/videos/self-righting-previews/random-fall.mp4" data-title="Random drop, settle, stand" data-description="The robot is dropped at a random angle, rolls onto its back, waits until it is at rest and then stands with the 5 s stroke. MuJoCo simulation with the final SolidWorks parts and masses.">
+        <video autoplay loop muted playsinline poster="../assets/images/self-righting/posters/random-fall.jpg"><source src="../assets/videos/self-righting-previews/random-fall.mp4" type="video/mp4"></video>
+        <figcaption>Random drop, settles on its back, stands</figcaption>
+      </figure>
+      <figure class="vid" data-video="../assets/videos/self-righting-previews/upside-down.mp4" data-title="Starting upside down" data-description="3D simulation starting upside down, on its head. The shell rolls onto its back, the robot waits until it is at rest, then stands and the motor holds the pose.">
+        <video autoplay loop muted playsinline poster="../assets/images/self-righting/posters/upside-down.jpg"><source src="../assets/videos/self-righting-previews/upside-down.mp4" type="video/mp4"></video>
+        <figcaption>Starting upside down</figcaption>
+      </figure>
+      <figure class="vid" data-video="../assets/videos/self-righting-previews/side-gear.mp4" data-title="Starting on its side" data-description="3D simulation starting flat on its side, gear side down. The crowned sides give it no stable rest there, so it rolls onto its back and then stands.">
+        <video autoplay loop muted playsinline poster="../assets/images/self-righting/posters/side-gear.jpg"><source src="../assets/videos/self-righting-previews/side-gear.mp4" type="video/mp4"></video>
+        <figcaption>Starting on its side</figcaption>
+      </figure>
+      <figure class="vid" data-video="../assets/videos/self-righting-previews/side-nose-down.mp4" data-title="Starting on the other side, nose down" data-description="3D simulation starting on the other side with the nose down. The long front and the crowned sides leave no stable rest there either, so it ends on its back and stands.">
+        <video autoplay loop muted playsinline poster="../assets/images/self-righting/posters/side-nose-down.jpg"><source src="../assets/videos/self-righting-previews/side-nose-down.mp4" type="video/mp4"></video>
+        <figcaption>Starting on the other side, nose down</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>The Linkage</h2><span class="rule"></span></div>
+    <div class="prose">
+      <p>
+        The leg is a Stephenson III six-bar with five moving links. The frame holds the pivots A0, B0
+        and D0. The crank, made of two plates with the actuator between them, turns about A0 and is
+        the heaviest moving part at 0.85 kg. Coupler 1 is bolted to the actuator output, and two
+        rockers guide the foot. The motor acts between the crank and coupler 1 over a 66° stroke.
+      </p>
+      <p>
+        The stand-up has three phases. The crank swings and moves the centre of mass, so the shell
+        rolls toward the hips. The foot comes out through a slot at the floor contact and touches
+        down. The linkage then pushes the body up and rights it.
+      </p>
+    </div>
+    <div class="gallery cols-2">
+      <figure class="vid fit" data-video="../assets/videos/self-righting-previews/linkage-what-moves.mp4" data-title="What moves in the linkage" data-description="The six-bar drawn in the shell frame (left), with every link and pivot labelled, and the same motion on the floor (right). The crank swings the actuator to lean the robot, then the foot deploys and pushes.">
+        <video autoplay loop muted playsinline poster="../assets/images/self-righting/posters/linkage-what-moves.jpg"><source src="../assets/videos/self-righting-previews/linkage-what-moves.mp4" type="video/mp4"></video>
+        <figcaption>The linkage in the shell frame and on the floor</figcaption>
+      </figure>
+      <figure class="vid fit" data-video="../assets/videos/self-righting-previews/linkage-inside-and-floor.mp4" data-title="2D stand-up, 5 s stroke" data-description="Planar simulation of the 5 s stroke: the linkage inside the shell with the shell held still (left), and the robot on the floor (right), ending with the motor holding the stand.">
+        <video autoplay loop muted playsinline poster="../assets/images/self-righting/posters/linkage-inside-and-floor.jpg"><source src="../assets/videos/self-righting-previews/linkage-inside-and-floor.mp4" type="video/mp4"></video>
+        <figcaption>Planar stand-up, 5 s stroke</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/images/self-righting/linkage-diagram.jpg" alt="Six-bar linkage diagram at foot touchdown with pivots and links labelled" loading="lazy">
+        <figcaption>The six-bar at foot touchdown, in the shell frame: fixed pivots A0, B0 and D0, joints A to F</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/images/self-righting/linkage-standing-dims.jpg" alt="Labelled linkage in the standing pose with the total height of 348 mm" loading="lazy">
+        <figcaption>Standing pose, 348 mm tall overall</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>How the Design Got There</h2><span class="rule"></span></div>
+    <div class="prose">
+      <ul>
+        <li><strong>Direct-drive four-bars.</strong> Exact three-pose (Burmester) synthesis gave the right kinematics, but in physics the foot hit the ground while deploying and dragged. A kinematic check alone was not enough, so every design after this one was simulated.</li>
+        <li><strong>A four-bar with the actuator on the crank.</strong> Leaning the robot by moving the heaviest part worked, but the clearance was only 20 to 30 mm.</li>
+        <li><strong>A six-bar.</strong> Found with differential evolution followed by a local search, minimizing peak motor torque plus a weighted holding torque, with 80 mm clearance, the touchdown angle, a stroke free of singularities and packaging inside the shell as constraints. A variant that merged two pivots was rejected because it lost the near-toggle that keeps the holding torque low.</li>
+        <li><strong>The shell from simulation.</strong> The front was lengthened to 163 mm to remove a stable rest on the nose, and the sides were crowned, as described above.</li>
+        <li><strong>The gear ratio.</strong> 6:1 was checked against 7, 8 and 10:1. All of them stand; 6:1 has 2.8 times lower reflected inertia than 10:1 and limits the torque the motor can force into the linkage.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>The Actuator</h2><span class="rule"></span></div>
+    <div class="prose">
+      <p>
+        The actuator is built around the frameless RI60 motor and the 6:1 planetary set used in the
+        course labs, with new housings, bearings and output so it fits inside the shell and carries
+        the linkage loads. The sun gear is cut on the 4140 steel motor shaft, so there is no sun
+        coupling. The shaft runs in a 6801 bearing at the front and a 6800 at the rear, preloaded by
+        a wave spring. The planets turn on needle bearings, and the carrier runs in a thin-section
+        6809 that the crank plate clamps against the ring gear.
+      </p>
+      <p>
+        Two 6061 housings hold the parts: the rear one carries the stator and rear bearing, the gear
+        housing carries the front bearing, the press-fit ring gear and the output bearing. A
+        Ø60.3 mm spigot locates the two and three screws only clamp them, so the joint is not
+        over-constrained. The GD&amp;T drawing of the gear housing controls the features that set
+        the gear mesh and the bearing life, with 0.02 mm runout on the bearing and ring gear seats.
+      </p>
+      <p>
+        On the bearings, the rule was to keep what had margin and change only what limited the robot.
+        The rear 6800, the 6809 and the needle bearings come from the lab hardware. Only the front
+        bearing changed: the sun teeth on the shaft are 11 mm over the tips, too large to pass
+        through a 6800, so the journal became 12 mm with a 6801 of the same width.
+      </p>
+    </div>
+    <div class="gallery one">
+      <figure>
+        <img src="../assets/images/self-righting/actuator-section.jpg" alt="Section view of the actuator assembly" loading="lazy">
+        <figcaption>Section of the actuator (0.79 kg, 74.6 mm long): rear housing with the stator in green, gear housing with the ring gear in tan, crank plates in navy</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Loads and Sizing</h2><span class="rule"></span></div>
+    <div class="prose">
+      <p>
+        For the nominal 5 s stroke the motor needs 1.02 N·m peak and 0.51 N·m RMS, against limits of
+        1.63 N·m and 0.57 N·m, at a peak of 23 rpm. A 3 s stroke needs 1.37 N·m. The worst case
+        simulated, a 2 s stroke with a 2.0 kg fixed mass, needs 1.56 N·m, close to the limit, which
+        is one reason the stroke is kept at 4 to 5 s.
+      </p>
+      <p>
+        The joint forces from the simulation were used to size every part. The links are 3 mm
+        6061-T6 plate, 16 mm wide, a width set by the boss around the bushing hole rather than by
+        stress. The pins are 6 mm hardened steel in double shear with flanged polymer bushings. The
+        largest loads come from a fall with the leg out after a failed fast stroke (425 N at A0), and
+        every link, pin and bearing still has a safety factor of at least 2. The A0 brackets were
+        checked in a SolidWorks static study, each with half of that load: 115 MPa peak von Mises stress, a safety
+        factor of 2.4 on yield.
+      </p>
+    </div>
+    <div class="gallery cols-2">
+      <figure>
+        <img src="../assets/images/self-righting/motor-torque-speed.jpg" alt="Motor torque and speed over the stroke for the 5 s and 3 s strokes" loading="lazy">
+        <figcaption>Motor torque and speed over the 5 s and 3 s strokes, against the RI60 peak and continuous limits</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/images/self-righting/capacity-used.jpg" alt="Percentage of capacity used by each part for the 5 s and 3 s strokes" loading="lazy">
+        <figcaption>Share of each part's capacity used at the simulated loads, against the 50% line of a safety factor of 2</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/images/self-righting/pin-loads.jpg" alt="Pin forces over time for four stroke and mass cases" loading="lazy">
+        <figcaption>Pin forces in the linkage plane for the nominal stroke, a 2 s stroke, a heavier fixed mass and both together</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/images/self-righting/fea-von-mises.jpg" alt="Von Mises stress plot of the A0 bracket" loading="lazy"
+             data-set="../assets/images/self-righting/fea-von-mises.jpg|../assets/images/self-righting/fea-safety-factor.jpg"
+             data-set-labels="Von Mises stress|Factor of safety">
+        <figcaption>A0 bracket under the fall load: 115 MPa peak, safety factor 2.4. Click to see the safety factor plot alongside</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>When the Final Masses Broke It</h2><span class="rule"></span></div>
+    <div class="prose">
+      <p>
+        With the masses from the finished CAD, the robot no longer stood. The longer front had made
+        the shell front-heavy. A sweep over the position of the fixed mass showed that the stand-up
+        works only when the centre of mass is low and about 13 to 17 mm behind the centre of the
+        shell.
+      </p>
+      <p>
+        519 g of steel ballast fixed it: a block on the back wall, one on the gear side and a small
+        one in a low pod with the battery. The same ballast balances the robot sideways, with the
+        centre of mass within 1 mm of the mid-plane. With these masses the design is also tolerant of
+        build errors: it stands in 24 of 27 cases with ±5 mm of error in the centre of mass and
+        ±0.15 kg on the crank, and in 15 of 27 at ±10 mm.
+      </p>
+    </div>
+    <div class="gallery cols-2">
+      <figure>
+        <img src="../assets/images/self-righting/com-rest-equilibrium.jpg" alt="Resting pose on its back with the ballast masses and centre of mass marked" loading="lazy">
+        <figcaption>Resting on its back, tilted 66°, with the total centre of mass directly above the contact point and the three ballast masses labelled</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/images/self-righting/mass-table.jpg" alt="Final mass budget table" loading="lazy">
+        <figcaption>Final mass budget from SolidWorks, 2.73 kg in total</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Next Steps</h2><span class="rule"></span></div>
+    <div class="prose">
+      <ul>
+        <li>Build the robot.</li>
+        <li>Tune the rest detection on the hardware: wait until the IMU rotation rate is below about 5°/s for 1 s before starting the stroke.</li>
+        <li>Measure the real gearset efficiency, assumed to be 0.85 throughout.</li>
+        <li>Design the electronics mounting.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Jorge Ortega</span>
+    <span><a href="../index.html">Back to portfolio</a></span>
+  </footer>
+</div>
+
+<div id="lightbox">
+  <div class="lb-inner"></div>
+</div>
+
+<div id="videoModal">
+  <button class="vm-close" aria-label="Close">&times;</button>
+  <div class="vm-content">
+    <div class="vm-media">
+      <video controls autoplay loop playsinline></video>
+      <img hidden alt="Supporting detail">
+    </div>
+    <div class="vm-text">
+      <h3></h3>
+      <p></p>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

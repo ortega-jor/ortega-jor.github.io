@@ -133,6 +133,14 @@ section{padding:66px 0 0}
   padding:1px 6px;font-size:.88em}
 .prose strong{color:var(--text);font-weight:600}
 
+/* Two-column requirement / result table */
+.spec{width:100%;max-width:76ch;border-collapse:collapse;font-size:.92rem;margin:4px 0 16px}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border)}
+.spec th{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--text);font-size:.84rem;
+  letter-spacing:.02em}
+.spec td{color:var(--muted)}
+.spec td:first-child{color:var(--text);width:42%}
+
 /* Hero media at the top of a project page.
    No forced aspect ratio: the asset keeps its own shape so nothing is cropped,
    capped in width so a tall image cannot dominate the page. */
@@ -157,6 +165,8 @@ section{padding:66px 0 0}
 .gallery figure.vid{cursor:pointer}
 .gallery figure.vid video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000;
   display:block;border-bottom:1px solid var(--border)}
+/* .fit letterboxes a clip whose shape is far from the tile's, such as a wide plot animation */
+.gallery figure.vid.fit video{object-fit:contain;background:#fff}
 .gallery figure.vid figcaption{display:flex;align-items:center;gap:7px}
 .gallery figure.vid figcaption::before{content:'\25B6';font-size:.62rem;color:var(--accent)}
 
